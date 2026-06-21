@@ -1,0 +1,72 @@
+#################################
+# Terraform
+#################################
+
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+#################################
+# Terraform variable files
+#################################
+
+*.auto.tfvars
+secret.tfvars
+
+#################################
+# Azure Functions
+#################################
+
+local.settings.json
+
+#################################
+# Python
+#################################
+
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.env
+.venv/
+venv/
+
+#################################
+# VS Code
+#################################
+
+.vscode/
+
+#################################
+# Operating System Files
+#################################
+
+Thumbs.db
+.DS_Store
+
+#################################
+# Logs
+#################################
+
+*.log
+
+#################################
+# Test reports
+#################################
+
+coverage.xml
+htmlcov/
+
+#################################
+# Temporary files
+#################################
+
+*.tmp
+*.bak
