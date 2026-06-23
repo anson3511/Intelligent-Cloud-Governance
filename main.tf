@@ -1,6 +1,8 @@
 resource "azurerm_resource_group" "main" {
   name     = "${var.name_prefix}-rg"
   location = var.location
+  tags     = local.common_tags
+
 }
 
 resource "azurerm_log_analytics_workspace" "main" {
@@ -9,6 +11,8 @@ resource "azurerm_log_analytics_workspace" "main" {
   resource_group_name = azurerm_resource_group.main.name
   sku                 = "PerGB2018"
   retention_in_days   = 30
+
+  tags = local.common_tags
 }
 
 resource "azurerm_application_insights" "main" {
@@ -17,6 +21,7 @@ resource "azurerm_application_insights" "main" {
   resource_group_name = azurerm_resource_group.main.name
   workspace_id        = azurerm_log_analytics_workspace.main.id
   application_type    = "web"
+    tags = local.common_tags
 }
 
 resource "azurerm_storage_account" "main" {
@@ -25,6 +30,7 @@ resource "azurerm_storage_account" "main" {
   location                 = azurerm_resource_group.main.location
   account_tier             = "Standard"
   account_replication_type = "LRS"
+  tags = local.common_tags
 }
 
 resource "azurerm_service_plan" "main" {
@@ -60,3 +66,4 @@ resource "azurerm_linux_function_app" "main" {
     type = "SystemAssigned"
   }
 }
+
